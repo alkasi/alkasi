@@ -11,3 +11,4 @@ backend/*.db
 .pytest_cache/
 node_modules/
 mobile/.expo/
+mobile/.env
