@@ -4,6 +4,7 @@ import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, AppState, StyleSheet, Text, View } from "react-native";
 import { api, loadToken, Persona, setUnauthorizedHandler, Settings as SettingsT } from "./src/api";
 import { getAppLock } from "./src/localPrefs";
+import Call from "./src/screens/Call";
 import Chat from "./src/screens/Chat";
 import Login from "./src/screens/Login";
 import PersonaSetup from "./src/screens/PersonaSetup";
@@ -13,7 +14,7 @@ import VoiceUpload from "./src/screens/VoiceUpload";
 import { colors } from "./src/theme";
 import { Button } from "./src/ui";
 
-type Route = "loading" | "login" | "intro" | "setup" | "voice" | "chat" | "settings" | "edit";
+type Route = "loading" | "login" | "intro" | "setup" | "voice" | "chat" | "call" | "settings" | "edit";
 
 export default function App() {
   const [route, setRoute] = useState<Route>("loading");
@@ -23,6 +24,7 @@ export default function App() {
   // يغطي الشاشة لما يطلع المستخدم من التطبيق، فما تبان المحادثة في قائمة التطبيقات المفتوحة
   const [covered, setCovered] = useState(false);
   const voiceReturn = useRef<Route>("chat");
+  const [callEphemeral, setCallEphemeral] = useState(false);
 
   const loadAccount = useCallback(async () => {
     const [me, personas] = await Promise.all([api<SettingsT>("/me"), api<Persona[]>("/personas")]);
@@ -98,7 +100,12 @@ export default function App() {
         onDone={() => { setPersona({ ...persona, has_voice: true }); back(); }} />
     );
   } else if (route === "chat" && persona) {
-    screen = <Chat persona={persona} settings={settings} onOpenSettings={() => setRoute("settings")} />;
+    screen = (
+      <Chat persona={persona} settings={settings} onOpenSettings={() => setRoute("settings")}
+        onCall={(eph) => { setCallEphemeral(eph); setRoute("call"); }} />
+    );
+  } else if (route === "call" && persona) {
+    screen = <Call persona={persona} ephemeral={callEphemeral} onEnd={() => setRoute("chat")} />;
   } else if (route === "settings" && persona) {
     screen = (
       <Settings

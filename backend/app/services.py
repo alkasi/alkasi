@@ -43,6 +43,23 @@ class ClaudeLLM:
             return "معليش، ما أقدر أرد على هذا."
         return "".join(b.text for b in resp.content if b.type == "text").strip()
 
+    async def stream_reply(self, system: str, messages: list[dict]) -> AsyncIterator[str]:
+        """يبث الرد قطعة قطعة — للمكالمات حتى يبدأ الصوت قبل اكتمال الرد."""
+        async with self.client.beta.messages.stream(
+            model=get_settings().llm_model,
+            max_tokens=4000,
+            system=system,
+            messages=messages,
+            output_config={"effort": "low"},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+        ) as stream:
+            async for text in stream.text_stream:
+                yield text
+            final = await stream.get_final_message()
+        if final.stop_reason == "refusal":
+            yield " معليش، ما أقدر أرد على هذا."
+
 
 # ---------- ElevenLabs ----------
 class VoiceError(Exception):
@@ -70,6 +87,28 @@ class ElevenLabsVoice:
         async with httpx.AsyncClient(timeout=30) as c:
             r = await c.delete(f"{ELEVEN}/voices/{voice_id}", headers=self._headers())
         return r.status_code < 400 or r.status_code == 404
+
+    async def transcribe(self, wav: bytes) -> str:
+        """تحويل كلام المستخدم إلى نص (ElevenLabs Scribe). الصوت يمر من الذاكرة ولا يُحفظ."""
+        async with httpx.AsyncClient(timeout=60) as c:
+            r = await c.post(f"{ELEVEN}/speech-to-text", headers=self._headers(),
+                             data={"model_id": "scribe_v1", "tag_audio_events": "false"},
+                             files={"file": ("turn.wav", wav, "audio/wav")})
+        if r.status_code >= 400:
+            raise VoiceError(f"stt failed: {r.status_code}")
+        return (r.json().get("text") or "").strip()
+
+    async def tts_bytes(self, voice_id: str, text: str, model: str) -> bytes:
+        body = {"text": text, "model_id": model}
+        if model.endswith("_v2_5"):
+            body["language_code"] = "ar"
+        async with httpx.AsyncClient(timeout=60) as c:
+            r = await c.post(f"{ELEVEN}/text-to-speech/{voice_id}",
+                             headers={**self._headers(), "Accept": "audio/mpeg"},
+                             params={"output_format": "mp3_22050_32"}, json=body)
+        if r.status_code >= 400:
+            raise VoiceError(f"tts failed: {r.status_code}")
+        return r.content
 
     async def stream_tts(self, voice_id: str, text: str) -> AsyncIterator[bytes]:
         model = get_settings().tts_model

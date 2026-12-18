@@ -15,10 +15,11 @@ import {
 import { api, API_URL, authHeaders, ChatMessage, Persona, Settings, Support } from "../api";
 import { colors } from "../theme";
 
-export default function Chat({ persona, settings, onOpenSettings }: {
+export default function Chat({ persona, settings, onOpenSettings, onCall }: {
   persona: Persona;
   settings: Settings;
   onOpenSettings: () => void;
+  onCall: (ephemeral: boolean) => void;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [text, setText] = useState("");
@@ -87,6 +88,12 @@ export default function Chat({ persona, settings, onOpenSettings }: {
           <Text style={s.name}>{persona.profile.name}</Text>
           <Text style={s.disclosure}>صوت وذكرى بالذكاء الاصطناعي، مو الشخص نفسه</Text>
         </View>
+        {persona.has_voice ? (
+          <Pressable onPress={() => { player.current?.remove(); player.current = null; onCall(ephemeral); }}
+            accessibilityLabel="اتصال" hitSlop={12} style={{ marginEnd: 18 }}>
+            <Text style={{ fontSize: 24 }}>📞</Text>
+          </Pressable>
+        ) : null}
         <Pressable onPress={onOpenSettings} accessibilityLabel="الإعدادات" hitSlop={12}>
           <Text style={{ fontSize: 24 }}>⚙️</Text>
         </Pressable>

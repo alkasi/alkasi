@@ -10,7 +10,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.salif.app",
       "infoPlist": {
-        "NSFaceIDUsageDescription": "نستخدم بصمة الوجه لقفل التطبيق وحماية محادثاتك."
+        "NSFaceIDUsageDescription": "نستخدم بصمة الوجه لقفل التطبيق وحماية محادثاتك.",
+        "NSMicrophoneUsageDescription": "نستخدم الميكروفون فقط أثناء المكالمة مع الشخصية، ولا نسجّل صوتك."
       }
     },
     "android": {
@@ -42,8 +43,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": false,
-          "recordAudioAndroid": false
+          "microphonePermission": "نستخدم الميكروفون فقط أثناء المكالمة مع الشخصية، ولا نسجّل صوتك."
         }
       ]
     ]

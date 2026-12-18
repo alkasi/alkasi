@@ -28,6 +28,12 @@ class Settings(BaseSettings):
     max_voice_upload_mb: int = 25
     max_history_messages: int = 20
 
+    # المكالمات الصوتية
+    call_tts_model: str = "eleven_flash_v2_5"  # الأسرع، مهم لزمن الاستجابة
+    call_reminder_minutes: int = 15
+    call_max_minutes: int = 30
+    call_max_utterance_seconds: int = 60
+
     @property
     def master_key_bytes(self) -> bytes:
         key = base64.b64decode(self.master_key)

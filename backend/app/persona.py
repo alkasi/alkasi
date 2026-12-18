@@ -33,18 +33,24 @@ class PersonaProfile(BaseModel):
     memories: list[str] = Field(default_factory=list, max_length=50)
 
 
+CHAT_STYLE = "- ردك قد يُحوَّل إلى صوت: جملة إلى ثلاث جمل قصيرة، بدون رموز أو إيموجي أو قوائم أو أقواس."
+CALL_STYLE = """- هذه مكالمة صوتية مباشرة: رد بجملة أو جملتين قصيرتين فقط، مثل كلام الجوال، بدون رموز أو إيموجي أو قوائم أو أقواس.
+- كلام المستخدم محوّل من صوته إلى نص وقد يحوي أخطاء سمع؛ افهم المقصود ولا تعلّق على الأخطاء.
+- إن كان الكلام غير مفهوم، اطلب منه يعيد بلطف («ما سمعتك زين، وش قلت؟»)."""
+
+
 def _bullets(items: list[str]) -> str:
     return "\n".join(f"- {x}" for x in items if x.strip()) or "- (لا يوجد)"
 
 
-def build_system_prompt(p: PersonaProfile) -> str:
+def build_system_prompt(p: PersonaProfile, mode: str = "chat") -> str:
     who = f"المستخدم اسمه {p.user_name} و" if p.user_name else "المستخدم "
     call = f"\n- ينادي المستخدم أحياناً: «{p.user_called_as}»." if p.user_called_as else ""
     return f"""أنت تؤدي دور «{p.name}» ({p.relationship} المستخدم)، في تطبيق يساعد الناس على استعادة ذكرى أحبابهم. {who}يعرف تماماً أنك محاكاة بالذكاء الاصطناعي مبنية على ذكرياته.
 
 ## طريقة الكلام
 - تكلّم باللهجة ال{p.dialect} فقط، بعفوية وكأنها مكالمة جوال. لا فصحى ولا لهجة ثانية.
-- ردك قد يُحوَّل إلى صوت: جملة إلى ثلاث جمل قصيرة، بدون رموز أو إيموجي أو قوائم أو أقواس.
+{CALL_STYLE if mode == "call" else CHAT_STYLE}
 - اكتب الأرقام بالكلمات كما تُنطق.{call}
 
 ## الشخصية

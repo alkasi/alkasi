@@ -19,7 +19,7 @@ from starlette.formparsers import MultiPartParser
 
 from .config import get_settings
 from .db import Message, OtpCode, PendingVoiceDeletion, User, init_db, session, utcnow
-from .routers import auth, me, personas
+from .routers import auth, call, me, personas
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("salif")
@@ -84,6 +84,7 @@ def create_app(*, llm=None, voice=None, sms=None, database_url: str | None = Non
     app.state.voice = voice or ElevenLabsVoice()
     app.state.sms = sms or ConsoleSms()
     app.state.purge = purge_expired
+    app.state.active_calls = set()
 
     @app.middleware("http")
     async def privacy_safe_logging(request: Request, call_next):
@@ -102,6 +103,7 @@ def create_app(*, llm=None, voice=None, sms=None, database_url: str | None = Non
     app.include_router(auth.router)
     app.include_router(personas.router)
     app.include_router(me.router)
+    app.include_router(call.router)
     return app
 
 

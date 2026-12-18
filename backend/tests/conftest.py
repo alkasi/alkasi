@@ -30,6 +30,11 @@ class FakeLLM:
         self.calls.append((system, messages))
         return self.answer
 
+    async def stream_reply(self, system, messages):
+        self.calls.append((system, messages))
+        for piece in ["هلا والله", " يا بعد عمري. ", "وش أخبارك", " اليوم؟"]:
+            yield piece
+
 
 class FakeVoice:
     def __init__(self):
@@ -37,6 +42,8 @@ class FakeVoice:
         self.deleted: list[str] = []
         self.spoken: list[str] = []
         self.fail_delete = False
+        self.heard = "هلا يبه"
+        self.transcribed = 0
         self._n = 0
 
     async def clone(self, name, samples):
@@ -51,6 +58,15 @@ class FakeVoice:
         self.voices.discard(voice_id)
         self.deleted.append(voice_id)
         return True
+
+    async def transcribe(self, wav):
+        assert wav[:4] == b"RIFF"
+        self.transcribed += 1
+        return self.heard
+
+    async def tts_bytes(self, voice_id, text, model):
+        self.spoken.append(text)
+        return b"ID3" + text.encode()
 
     async def stream_tts(self, voice_id, text):
         if voice_id not in self.voices:
