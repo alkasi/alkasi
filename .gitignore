@@ -1,0 +1,8 @@
+.env
+__pycache__/
+poc/samples/*
+!poc/samples/.keep
+poc/output/*
+!poc/output/.keep
+poc/persona.json
+poc/voice_id.txt
