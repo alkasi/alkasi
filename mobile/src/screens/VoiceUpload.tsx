@@ -57,7 +57,7 @@ export default function VoiceUpload({ persona, onDone, onSkip }: {
       </P>
       <Button title={files.length ? `تم اختيار ${files.length} ملف — تغيير` : "اختر التسجيلات"} kind="secondary" onPress={pick} />
       {files.map((f) => (
-        <Text key={f.uri} style={{ color: colors.muted, marginTop: 6, textAlign: "left" }}>🎵 {f.name}</Text>
+        <Text key={f.uri} style={{ color: colors.muted, marginTop: 6, textAlign: "auto" }}>🎵 {f.name}</Text>
       ))}
       <ErrorText>{error}</ErrorText>
       <Button title="استنسخ الصوت" onPress={upload} loading={busy} disabled={!files.length} />

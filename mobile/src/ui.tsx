@@ -86,15 +86,15 @@ export function ErrorText({ children }: { children: ReactNode }) {
 
 const s = StyleSheet.create({
   screen: { flexGrow: 1, padding: 22, paddingTop: 60, backgroundColor: colors.bg },
-  title: { fontSize: 26, fontWeight: "700", color: colors.text, marginBottom: 12, textAlign: "left" },
-  p: { fontSize: 16, lineHeight: 25, color: colors.text, marginBottom: 10, textAlign: "left" },
+  title: { fontSize: 26, fontWeight: "700", color: colors.text, marginBottom: 12, textAlign: "auto" },
+  p: { fontSize: 16, lineHeight: 25, color: colors.text, marginBottom: 10, textAlign: "auto" },
   btn: { borderRadius: 14, paddingVertical: 15, alignItems: "center", marginTop: 10 },
   btnText: { fontSize: 17, fontWeight: "600" },
-  label: { fontSize: 15, fontWeight: "600", color: colors.text, marginBottom: 6, textAlign: "left" },
-  hint: { fontSize: 13, color: colors.muted, marginTop: 4, textAlign: "left" },
+  label: { fontSize: 15, fontWeight: "600", color: colors.text, marginBottom: 6, textAlign: "auto" },
+  hint: { fontSize: 13, color: colors.muted, marginTop: 4, textAlign: "auto" },
   input: {
     backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 12,
-    padding: 12, fontSize: 16, color: colors.text, textAlign: "right",
+    padding: 12, fontSize: 16, color: colors.text, textAlign: "auto",
   },
   check: { flexDirection: "row", alignItems: "flex-start", gap: 12, marginBottom: 12 },
   box: {

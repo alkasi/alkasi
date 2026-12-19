@@ -172,12 +172,12 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
 }
 
 const s = StyleSheet.create({
-  back: { color: colors.primary, fontSize: 16, marginBottom: 12, textAlign: "left" },
+  back: { color: colors.primary, fontSize: 16, marginBottom: 12, textAlign: "auto" },
   section: { backgroundColor: colors.card, borderRadius: 14, padding: 16, marginBottom: 16 },
-  sectionTitle: { fontSize: 14, fontWeight: "700", color: colors.muted, marginBottom: 6, textAlign: "left" },
+  sectionTitle: { fontSize: 14, fontWeight: "700", color: colors.muted, marginBottom: 6, textAlign: "auto" },
   row: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 8 },
-  rowLabel: { fontSize: 16, color: colors.text, textAlign: "left" },
-  rowHint: { fontSize: 13, color: colors.muted, marginTop: 2, textAlign: "left" },
+  rowLabel: { fontSize: 16, color: colors.text, textAlign: "auto" },
+  rowHint: { fontSize: 13, color: colors.muted, marginTop: 2, textAlign: "auto" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 6 },
   chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: colors.border },
   chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },

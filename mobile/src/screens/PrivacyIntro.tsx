@@ -32,5 +32,5 @@ export default function PrivacyIntro({ onDone }: { onDone: () => void }) {
 const s = StyleSheet.create({
   row: { flexDirection: "row", gap: 12, backgroundColor: colors.card, borderRadius: 12, padding: 14, marginBottom: 10 },
   icon: { fontSize: 22 },
-  text: { flex: 1, fontSize: 15, lineHeight: 23, color: colors.text, textAlign: "left" },
+  text: { flex: 1, fontSize: 15, lineHeight: 23, color: colors.text, textAlign: "auto" },
 });

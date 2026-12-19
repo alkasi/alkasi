@@ -1,4 +1,4 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "./secureStore";
 
 // عنوان الخادم: يُضبط في .env بالمتغير EXPO_PUBLIC_API_URL
 export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -8,20 +8,18 @@ let token: string | null = null;
 
 export async function loadToken(): Promise<string | null> {
   // الجلسة محفوظة في Keychain / Keystore المشفّر، لا في التخزين العادي
-  token = await SecureStore.getItemAsync(TOKEN_KEY);
+  token = await SecureStore.getItem(TOKEN_KEY);
   return token;
 }
 
 export async function saveToken(t: string) {
   token = t;
-  await SecureStore.setItemAsync(TOKEN_KEY, t, {
-    keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
-  });
+  await SecureStore.setItem(TOKEN_KEY, t);
 }
 
 export async function clearToken() {
   token = null;
-  await SecureStore.deleteItemAsync(TOKEN_KEY);
+  await SecureStore.deleteItem(TOKEN_KEY);
 }
 
 export function authHeaders(): Record<string, string> {
