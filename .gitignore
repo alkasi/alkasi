@@ -6,3 +6,9 @@ poc/output/*
 !poc/output/.keep
 poc/persona.json
 poc/voice_id.txt
+backend/.env
+backend/*.db
+.pytest_cache/
+node_modules/
+mobile/.expo/
+mobile/.env
